@@ -1,4 +1,4 @@
-# Shut the Box Strategy Lab
+# Shut the Box Strategy
 
 Play the traditional dice game in your browser, compare legal moves for three objectives, and reproduce a policy comparison from 20,000 simulated rounds per policy. The backend uses finite-horizon dynamic programming and the Python standard library.
 
