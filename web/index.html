@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play Shut the Box and compare optimal dice-game strategies.">
+  <title>Shut the Box · Strategy Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">⚄</span> Strategy Lab</a>
+      <nav aria-label="Sections"><a href="#game">Play</a><a href="#evidence">Results</a><a href="#rules">Rules</a></nav>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">SIMULATE &amp; SOLVE</p>
+        <h1>Shut the Box<span>.</span></h1>
+        <p class="intro">Roll the dice, close a combination, and see how the goal changes the best move.</p>
+      </div>
+      <button class="outline" id="example">Load demo position <span aria-hidden="true">↗</span></button>
+    </div>
+
+    <p id="error" role="alert" hidden></p>
+
+    <div class="game-layout" id="game">
+      <section class="board panel" aria-labelledby="board-title">
+        <div class="board-head">
+          <div><p class="eyebrow">YOUR TURN</p><h2 id="board-title">The board</h2></div>
+          <div class="remaining"><strong id="remaining">45</strong><span>Points open</span></div>
+        </div>
+        <div id="tiles" class="tiles" aria-label="Numbered tiles"></div>
+        <div class="turn">
+          <div class="dice-area">
+            <div id="dice" class="dice" aria-label="Dice"></div>
+            <div><strong id="turn-title">Ready to roll</strong><p id="turn-description">Two dice on the opening board.</p></div>
+          </div>
+          <button class="primary" id="roll">Roll dice</button>
+        </div>
+        <div class="board-actions">
+          <p id="selection" aria-live="polite">Roll to see which tiles you can close.</p>
+          <button class="primary" id="close" disabled>Close tiles</button>
+        </div>
+        <div class="board-footer">
+          <button class="text-button" id="reset">New game</button>
+          <span id="turn-count">0 rolls</span>
+        </div>
+      </section>
+
+      <section class="advisor panel" aria-labelledby="advisor-title">
+        <div><p class="eyebrow">DYNAMIC PROGRAMMING</p><h2 id="advisor-title">Move advisor</h2></div>
+        <label for="objective">What are you optimizing?</label>
+        <select id="objective">
+          <option value="score">Lowest average score</option>
+          <option value="shut">Highest shut probability</option>
+          <option value="target">Beat a known opponent score</option>
+        </select>
+        <div class="target" id="target-field" hidden>
+          <label for="target">Opponent score</label>
+          <input type="number" id="target" min="0" max="45" step="1" value="10">
+        </div>
+        <p class="advisor-caption" id="metric">Expected final score if you follow this goal after closing the tiles.</p>
+        <div id="moves" class="moves" aria-label="Legal moves"></div>
+      </section>
+    </div>
+
+    <details id="history" class="history">
+      <summary>Roll history</summary>
+      <ol id="log"></ol>
+    </details>
+
+    <section id="evidence" class="evidence" aria-labelledby="evidence-title">
+      <div class="section-header">
+        <div><p class="eyebrow">POLICY COMPARISON</p><h2 id="evidence-title">How strategies perform</h2></div>
+        <p id="study-meta"></p>
+      </div>
+      <div class="results-layout">
+        <div class="panel results-panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Policy</th><th scope="col">Exact avg.</th><th scope="col">Exact shut</th><th scope="col">Sim. avg.</th><th scope="col">Sim. shut</th></tr></thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel chart-panel">
+          <h3>Final score distribution</h3>
+          <p>Exact probability per score band</p>
+          <div class="legend"><span>Random</span><span>DP · lowest average</span></div>
+          <div id="chart" class="chart"></div>
+        </div>
+      </div>
+      <p class="study-note" id="study-note"></p>
+    </section>
+
+    <section id="rules" class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">How to play</h2>
+      <ol>
+        <li>Start with tiles 1 through 9 open. Roll two dice while the open tiles sum to more than 6, and one die when they sum to 6 or less.</li>
+        <li>Close any set of open tiles that adds up to your roll. Keep rolling until you run out of legal moves or close every tile.</li>
+        <li>Your score is the sum of the tiles left open. Zero shuts the box. In a score comparison the lower score wins, and a tie counts as half a win for the advisor.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="footer shell">Shut the Box · Simulate and Solve</footer>
+</body>
+</html>
